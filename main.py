@@ -151,7 +151,7 @@ def build_index(video_folder, output_folder):
 
         print(f"\nProcessing video: {video_id}")
 
-        frames = extract_frames(video_path)
+        frames = extract_frames(video_path, sample_interval=0.25)
 
         embeddings, timestamps = generate_image_embeddings(
             frames
@@ -183,7 +183,7 @@ def build_index(video_folder, output_folder):
 
         "device": DEVICE,
 
-        "sample_interval": 0.5
+        "sample_interval": 0.25
     }
 
     index_path = output_folder / "video_index.pkl"

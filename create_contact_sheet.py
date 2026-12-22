@@ -1,14 +1,14 @@
 import cv2
 import json
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
 
 # Project paths
 VIDEO_FOLDER = Path("videos")
-ANSWERS_FILE = Path("answers.json")
-OUTPUT_FILE = Path("contact_sheet.jpg")
+ANSWERS_FILE = Path("improved_answers.json")
+OUTPUT_FILE = Path("improved_contact_sheet.jpg")
 
-# Load search results
+# Load Stage 2 improved search results
 with open(ANSWERS_FILE, "r", encoding="utf-8") as f:
     results = json.load(f)
 
@@ -27,7 +27,7 @@ for result in results:
         print(f"Could not open {video_path}")
         continue
 
-    # Seek to the best matching timestamp
+    # Extract frame at the predicted timestamp
     cap.set(cv2.CAP_PROP_POS_MSEC, timestamp * 1000)
     success, frame = cap.read()
     cap.release()
@@ -48,7 +48,12 @@ for result in results:
     card.paste(image, ((500 - image.width) // 2, 10))
 
     draw = ImageDraw.Draw(card)
-    label = f"{query_id} | {video_id} | {timestamp:.1f}s"
+
+    label = (
+        f"{query_id} | {video_id} | "
+        f"{timestamp:.1f}s | Score: {result['score']}"
+    )
+
     draw.text((15, 290), label, fill="black")
 
     cards.append(card)
@@ -71,7 +76,7 @@ if cards:
 
     sheet.save(OUTPUT_FILE, quality=95)
 
-    print("\nContact sheet created successfully!")
+    print("\nStage 2 Baseline Contact Sheet created successfully!")
     print(f"Output: {OUTPUT_FILE}")
     print(f"Frames included: {len(cards)}")
 else:

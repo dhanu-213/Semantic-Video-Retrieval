@@ -200,3 +200,75 @@ Please refer to `CREDIT.txt` for the complete dataset attribution, license infor
 - Integrate object detection for event verification.
 - Experiment with additional vision-language models.
 - Optimize embedding generation and indexing performance.
+
+
+
+## Stage 2 – Evaluation and Improvement
+
+### Objective
+
+The objective of Stage 2 was to improve semantic video retrieval by increasing frame sampling density and evaluating its impact on retrieval accuracy, indexing time, memory usage, and query latency.
+
+### Dataset
+
+- Total videos: 4 (V1, V2, V3, V4)
+- Duration: 60 seconds per video
+- Model: `openai/clip-vit-base-patch32`
+- Device: CPU
+
+### Baseline vs Improved Configuration
+
+| Metric | Baseline | Improved |
+|---|---:|---:|
+| Sampling interval | 0.5 seconds | 0.25 seconds |
+| Total frames | 480 | 960 |
+| Indexing time | 204.89 seconds | 950.64 seconds |
+| Index size | 0.95 MB | 1.89 MB |
+| Search time | 0.68 seconds | 0.83 seconds |
+| Average query latency | 0.05 seconds | 0.06 seconds |
+
+### Investigated Failure – Q11
+
+Query: Find a person in a black jacket, green shoes and a high bun bending over a bag on the floor.
+
+The baseline system returned an incorrect scene at 4.0 seconds.
+
+The baseline used 0.5-second sampling and did not include the exact frame at 0.75 seconds. After changing the sampling interval to 0.25 seconds, the 0.75-second frame became available to the retrieval system.
+
+The improved system ranked this frame as the top result. Visual inspection confirmed that it showed the correct person and activity.
+
+### Retrieval Results Analysis
+
+- Q11 improved from an incorrect result at 4.0 seconds to a correct result at 0.75 seconds.
+- Q07 returned a different timestamp after improvement, but visual inspection confirmed that both retrieved frames were relevant.
+- Q08 remained unresolved, showing that denser sampling does not solve every semantic retrieval problem.
+- Other queries showed mostly unchanged or slightly adjusted timestamps.
+
+### Automated Test
+
+Test file: `tests/test_frame_sampling.py`
+
+The test verifies that:
+- Sampling at 0.5 seconds extracts 120 frames from a 60-second video.
+- Sampling at 0.25 seconds extracts 240 frames.
+- Dense sampling extracts more frames than baseline sampling.
+
+Test command:
+
+```bash
+python -m pytest tests/test_frame_sampling.py -v
+```
+
+Result: 1 test passed.
+
+### Trade-offs and Limitations
+
+The improved system indexes twice as many frames as the baseline. However, indexing time increased significantly from 204.89 to 950.64 seconds.
+
+Index size doubled from 0.95 MB to 1.89 MB, while average query latency increased slightly from 0.05 to 0.06 seconds.
+
+Dense sampling can help retrieve short visual events, but it increases preprocessing cost and does not guarantee improvement for every query.
+
+### Conclusion
+
+Reducing the sampling interval from 0.5 to 0.25 seconds improved the investigated Q11 retrieval failure. The experiment demonstrates a trade-off between retrieval quality and indexing cost. Further improvements may require temporal reasoning or object-level verification.

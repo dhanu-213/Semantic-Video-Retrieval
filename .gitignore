@@ -10,3 +10,11 @@ venv/
 videos/*.mp4
 
 index/
+
+
+# Stage 2 generated indexes
+index_stage2_baseline/
+index_stage2_improved/
+
+# Pytest cache
+.pytest_cache/
