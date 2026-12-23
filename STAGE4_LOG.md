@@ -15,7 +15,7 @@ Complete semantic video retrieval for public queries Q01–Q24, investigate temp
 ## 3. Optimization
 Selected bottleneck: repeated text embedding generation.
 
-Implemented an LRU cache using functools.lru_cache with maxsize=512 for text embeddings.
+Implemented an LRU cache using `functools.lru_cache` with `maxsize=512` for text embeddings.
 
 The image embeddings and similarity calculation remain unchanged.
 
@@ -41,6 +41,7 @@ Optimized:
 Median latency reduction: approximately 99.61%.
 
 Trade-off:
+
 The improvement is strongest for repeated queries. New unique queries require text embedding computation on their first occurrence. The cache is limited to 512 entries.
 
 ## 5. Temporal Query Investigation
@@ -67,17 +68,33 @@ Q24:
 ## 6. Failure Analysis
 
 Failure 1 – Q23:
+
 Initial independent semantic search ranked an upright-bag candidate in V4 at 7.75s, while the bending candidate was in V1. This did not establish a valid same-video temporal sequence. A constrained same-video search identified V1 candidates at 0.75s and 1.25s. The focused frames were inspected before selecting the final timestamp.
 
 Failure 2 – Q24:
+
 Initial walking retrieval ranked V3 at 50.75s, earlier than the light-blue arrival candidate at 53.50s. This violated the requested event order. A constrained search after 53.50s identified walking candidates beginning at 53.75s, with 54.00s selected after visual inspection.
 
 ## 7. Final Validation
-- Final answers file: answers.json
+- Final answers file: `answers.json`
 - Public queries covered: Q01–Q24
 - Unique query IDs: 24
-- Validation script: validate_stage4.py
+- Q01–Q20: Preserved the threshold-based results from Stage 3.
+- Q05, Q06, Q07, Q19, Q20: NOT_FOUND.
+- Q21–Q24: Stage 4 temporal retrieval results.
+- Q21: V2 at 48.25s.
+- Q22: V2 at 16.75s.
+- Q23: V1 at 1.25s.
+- Q24: V3 at 54.00s.
+- Validation script: `validate_stage4.py` (local validation)
 - Validation result: PASSED
+- Automated tests: 1 passed.
+- Python compilation: PASSED.
 
 ## 8. Limitations
-CLIP similarity is a ranking signal, not proof of object identity, spatial relationships, or event order. Temporal candidates were separately searched and visually inspected. The LRU optimization does not improve first-time encoding of unseen queries.
+
+CLIP similarity is a ranking signal, not proof of object identity, spatial relationships, or event order.
+
+Temporal reasoning was performed as a constrained investigation for the public queries. It is not a general-purpose automatic temporal reasoning module in `main.py`.
+
+The LRU optimization does not improve first-time encoding of unseen queries.

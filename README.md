@@ -33,28 +33,7 @@ The system extracts frames from videos, generates image embeddings, stores them 
 
 ## Project Structure
 
-```text
-AI2SEE-Semantic-Video-Retrieval/
-â”‚
-â”œâ”€â”€ videos/
-â”‚   â”œâ”€â”€ V1.mp4
-â”‚   â””â”€â”€ V2.mp4
-â”‚
-â”œâ”€â”€ index/
-â”‚   â””â”€â”€ video_index.pkl
-â”‚
-â”œâ”€â”€ main.py
-â”œâ”€â”€ create_contact_sheet.py
-â”œâ”€â”€ queries.json
-â”œâ”€â”€ answers.json
-â”œâ”€â”€ contact_sheet.jpg
-â”œâ”€â”€ requirements.txt
-â”œâ”€â”€ README.md
-â”œâ”€â”€ CHANGELOG.md
-â”œâ”€â”€ AGENT_LOG.md
-â”œâ”€â”€ CREDIT.txt
-â””â”€â”€ .gitignore
-```
+Core files include main.py, answers.json, queries.json and requirements.txt, along with the stage documentation and benchmark files. Original video files and generated indexes are excluded from the public repository.
 
 ## Installation and Setup
 
@@ -67,7 +46,7 @@ git clone https://github.com/dhanu-213/Semantic-Video-Retrieval.git
 ### 2. Navigate to the project directory
 
 ```bash
-cd AI2SEE-Semantic-Video-Retrieval
+cd Semantic-Video-Retrieval
 ```
 
 ### 3. Create a virtual environment
