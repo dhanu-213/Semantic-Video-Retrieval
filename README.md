@@ -1,10 +1,10 @@
-# AI2SEE Semantic Video Retrieval
+﻿# AI2SEE Semantic Video Retrieval
 
 A CLIP-based semantic video retrieval system that uses natural language queries to search video frames, identify relevant moments, and rank results using cosine similarity.
 
 ## Project Overview
 
-This project implements a semantic video search system using the CLIP (Contrastive Language–Image Pre-training) model.
+This project implements a semantic video search system using the CLIP (Contrastive Languageâ€“Image Pre-training) model.
 
 Instead of manually watching or scrubbing through videos, users can search for specific visual events using natural language descriptions.
 
@@ -35,25 +35,25 @@ The system extracts frames from videos, generates image embeddings, stores them 
 
 ```text
 AI2SEE-Semantic-Video-Retrieval/
-│
-├── videos/
-│   ├── V1.mp4
-│   └── V2.mp4
-│
-├── index/
-│   └── video_index.pkl
-│
-├── main.py
-├── create_contact_sheet.py
-├── queries.json
-├── answers.json
-├── contact_sheet.jpg
-├── requirements.txt
-├── README.md
-├── CHANGELOG.md
-├── AGENT_LOG.md
-├── CREDIT.txt
-└── .gitignore
+â”‚
+â”œâ”€â”€ videos/
+â”‚   â”œâ”€â”€ V1.mp4
+â”‚   â””â”€â”€ V2.mp4
+â”‚
+â”œâ”€â”€ index/
+â”‚   â””â”€â”€ video_index.pkl
+â”‚
+â”œâ”€â”€ main.py
+â”œâ”€â”€ create_contact_sheet.py
+â”œâ”€â”€ queries.json
+â”œâ”€â”€ answers.json
+â”œâ”€â”€ contact_sheet.jpg
+â”œâ”€â”€ requirements.txt
+â”œâ”€â”€ README.md
+â”œâ”€â”€ CHANGELOG.md
+â”œâ”€â”€ AGENT_LOG.md
+â”œâ”€â”€ CREDIT.txt
+â””â”€â”€ .gitignore
 ```
 
 ## Installation and Setup
@@ -61,7 +61,7 @@ AI2SEE-Semantic-Video-Retrieval/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/dhanu-213/AI2SEE-Semantic-Video-Retrieval.git
+git clone https://github.com/dhanu-213/Semantic-Video-Retrieval.git
 ```
 
 ### 2. Navigate to the project directory
@@ -203,7 +203,7 @@ Please refer to `CREDIT.txt` for the complete dataset attribution, license infor
 
 
 
-## Stage 2 – Evaluation and Improvement
+## Stage 2 â€“ Evaluation and Improvement
 
 ### Objective
 
@@ -227,7 +227,7 @@ The objective of Stage 2 was to improve semantic video retrieval by increasing f
 | Search time | 0.68 seconds | 0.83 seconds |
 | Average query latency | 0.05 seconds | 0.06 seconds |
 
-### Investigated Failure – Q11
+### Investigated Failure â€“ Q11
 
 Query: Find a person in a black jacket, green shoes and a high bun bending over a bag on the floor.
 
@@ -272,10 +272,10 @@ Dense sampling can help retrieve short visual events, but it increases preproces
 ### Conclusion
 
 Reducing the sampling interval from 0.5 to 0.25 seconds improved the investigated Q11 retrieval failure. The experiment demonstrates a trade-off between retrieval quality and indexing cost. Further improvements may require temporal reasoning or object-level verification.
-## Stage 4 – Temporal Reasoning and Optimization
+## Stage 4 â€“ Temporal Reasoning and Optimization
 
-- Completed public queries Q01–Q24.
-- Added temporal event investigation for Q21–Q24.
+- Completed public queries Q01â€“Q24.
+- Added temporal event investigation for Q21â€“Q24.
 - Reused the 960-frame Stage 2 improved index.
 - Implemented LRU caching for repeated CLIP text embeddings.
 - Baseline median latency: 38.088 ms.
@@ -286,3 +286,17 @@ Reducing the sampling interval from 0.5 to 0.25 seconds improved the investigate
 - Benchmark details and failure analysis: `STAGE4_LOG.md`.
 
 The optimization benefits repeated queries. New query embeddings must be computed on their first occurrence.
+
+
+### Current Project Configuration (Stage 4)
+
+The initial implementation metrics above describe the original Stage 1 baseline.
+The latest evaluated configuration uses:
+
+- Four public videos: V1, V2, V3 and V4.
+- 960 indexed frames at 0.25-second sampling.
+- CLIP ViT-B/32 running on CPU.
+- LRU caching for repeated text query embeddings.
+- Final public query answers Q01–Q24 in `answers.json`.
+
+See `STAGE4_LOG.md` for the detailed Stage 4 benchmark, temporal investigation, failure analysis and limitations.
