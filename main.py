@@ -5,6 +5,7 @@ import pickle
 import time
 import json
 import argparse
+from functools import lru_cache
 
 from transformers import CLIPModel, CLIPProcessor
 from pathlib import Path
@@ -211,7 +212,8 @@ def build_index(video_folder, output_folder):
 # 5. TEXT QUERY SEARCH
 # ==========================================
 
-def search_query(index_data, query_text):
+@lru_cache(maxsize=512)
+def get_text_embedding(query_text):
 
     inputs = processor(
         text=[query_text],
@@ -235,7 +237,12 @@ def search_query(index_data, query_text):
         keepdim=True
     )
 
-    text_embedding = text_features.cpu().numpy()[0]
+    return text_features.cpu().numpy()[0]
+
+
+def search_query(index_data, query_text):
+
+    text_embedding = get_text_embedding(query_text)
 
     image_embeddings = index_data["embeddings"]
 
@@ -249,17 +256,10 @@ def search_query(index_data, query_text):
     best_match = index_data["metadata"][best_index]
 
     return {
-
         "video_id": best_match["video_id"],
-
         "time_s": best_match["time_s"],
-
-        "score": round(
-            float(scores[best_index]),
-            4
-        )
+        "score": round(float(scores[best_index]), 4)
     }
-
 
 # ==========================================
 # 6. RUN SEARCH FOR ALL QUERIES

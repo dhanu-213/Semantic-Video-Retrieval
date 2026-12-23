@@ -1,0 +1,19 @@
+{
+    "model": "openai/clip-vit-base-patch32",
+    "device": "cpu",
+    "queries": 24,
+    "warmup_passes": 1,
+    "measured_passes": 3,
+    "total_indexed_frames": 960,
+    "index_size_mb": 1.895,
+    "cold_search_seconds_including_model_load": 11.7333,
+    "internal_first_search_seconds": 0.65,
+    "warm_pass_seconds": [
+        0.8705,
+        0.8928,
+        0.8629
+    ],
+    "warm_median_latency_ms": 38.088,
+    "warm_p95_latency_ms": 44.624,
+    "caching": "No explicit query embedding cache; model and index remain loaded within the same process."
+}

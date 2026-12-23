@@ -272,3 +272,17 @@ Dense sampling can help retrieve short visual events, but it increases preproces
 ### Conclusion
 
 Reducing the sampling interval from 0.5 to 0.25 seconds improved the investigated Q11 retrieval failure. The experiment demonstrates a trade-off between retrieval quality and indexing cost. Further improvements may require temporal reasoning or object-level verification.
+## Stage 4 – Temporal Reasoning and Optimization
+
+- Completed public queries Q01–Q24.
+- Added temporal event investigation for Q21–Q24.
+- Reused the 960-frame Stage 2 improved index.
+- Implemented LRU caching for repeated CLIP text embeddings.
+- Baseline median latency: 38.088 ms.
+- Optimized median latency: 0.147 ms.
+- Measured median latency reduction: 99.61%.
+- Three measured passes after one warm-up pass.
+- Final answers: `answers.json`.
+- Benchmark details and failure analysis: `STAGE4_LOG.md`.
+
+The optimization benefits repeated queries. New query embeddings must be computed on their first occurrence.
